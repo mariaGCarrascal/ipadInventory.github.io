@@ -260,6 +260,18 @@ function dzOver(e){ e.preventDefault(); document.getElementById('drop-zone').cla
 function dzLeave(){ document.getElementById('drop-zone').classList.remove('drag'); }
 function dzDrop(e){ e.preventDefault(); dzLeave(); const f=e.dataTransfer.files[0]; if(f) loadExcel(f); }
 function onFileChosen(e){ const f=e.target.files[0]; if(f) loadExcel(f); }
+window.addEventListener('DOMContentLoaded', () => {
+  fetch('inventariodeipads1.xlsx')
+    .then(r => r.blob())
+    .then(blob => {
+      const file = new File([blob], 'inventariodeipads1.xlsx');
+      loadExcel(file);
+    })
+    .catch(() => {
+      // Si no encuentra el archivo, muestra la pantalla de carga normal
+      document.getElementById('upload-screen').style.display = 'flex';
+    });
+});
 
 // ── Load & parse Excel ────────────────────────────────────────────────────
 function loadExcel(file){
